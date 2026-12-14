@@ -1,23 +1,46 @@
-# Claude Code / planning files (kept local only)
+# --- Claude Code / AI assistant files (keep local, not in git) ---
 CLAUDE.md
 CLAUDE.local.md
-PLAN.md
+**/CLAUDE.md
+**/CLAUDE.local.md
 .claude/
+.mcp.json
 
-# Dependencies & build output
+# Planning docs
+PLAN.md
+plan.md
+*.plan.md
+TODO.md
+NOTES.md
+
+# --- Dependencies & builds ---
 node_modules/
+dist/
+build/
 .next/
 out/
-build/
-dist/
+.vercel/
+.cache/
 
-# Env & secrets
-.env*
+# --- Environment / secrets ---
+.env
+.env.*
 !.env.example
 
-# Misc
-.DS_Store
+# --- Logs ---
 *.log
-.vercel
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# --- Next.js / TypeScript ---
 next-env.d.ts
 *.tsbuildinfo
