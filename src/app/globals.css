@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens: dark only. Mix of ennisz (calm, editorial)
+   and squidwardcodes (dev personality). Never hard-code colours.
+------------------------------------------------------------------- */
+:root {
+  --bg: #0a0a0d;
+  --surface: #15161c;
+  --border: #1f2129;
+  --text: #e3e5ea;
+  --muted: #a7a8ac;
+  --faint: #7c7c80;
+  --accent: #e63946;
+  --accent-2: #58a6ff;
+
+  --ease-spring: linear(
+    0, 0.0496, 0.1616, 0.2972, 0.4331, 0.5571, 0.6635, 0.7509, 0.8199,
+    0.8724, 0.9107, 0.9375, 0.9551, 0.9659, 0.972, 0.9751, 0.9765, 0.977,
+    0.9773, 0.9777, 0.9785, 0.9797, 0.9813, 0.9833, 0.9856, 0.988, 0.9905,
+    0.9929, 0.9951, 0.997, 0.9986, 1
+  );
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --ease-spring: var(--ease-spring);
+  --ease-out-expo: var(--ease-out-expo);
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+/* No body background: <html> paints --bg, so the fixed universe canvas
+   (z-index -10) can show through behind the sections. */
+body {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Page gutter: leaves room for the fixed left nav on ≥720px. */
+@layer components {
+  .page-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 82rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 720px) {
+    .page-x {
+      padding-left: 11rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* Frosted-glass panel: every text block sits on one of these so it reads
+     cleanly over the universe background. */
+  .glass {
+    position: relative;
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--surface) 58%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--text) 7%, transparent),
+      0 24px 60px -32px rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  /* denser variant for long paragraphs */
+  .glass-strong {
+    background: color-mix(in srgb, var(--surface) 74%, transparent);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+    }
+  }
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button {
+  cursor: none;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes eq {
+  0%, 100% { height: 25%; }
+  50% { height: 100%; }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee > div { animation: none !important; flex-wrap: wrap; row-gap: 0.75rem; }
+  .marquee ul[aria-hidden] { display: none; }
+  .marquee { mask-image: none !important; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
