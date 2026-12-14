@@ -12,6 +12,7 @@ plan.md
 *.plan.md
 TODO.md
 NOTES.md
+PROFILE.md
 
 # --- Dependencies & builds ---
 node_modules/
