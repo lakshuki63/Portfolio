@@ -181,36 +181,116 @@ function globe({ count, small }: Opts) {
   return out;
 }
 
-/** A single dry-brush stroke with bristle streaks and a little splatter. */
-function brush({ count, small }: Opts) {
-  const len = small ? 4.6 : 11;
-  const amp = small ? 0.5 : 0.9;
-  const thick = small ? 0.6 : 1.1;
-  const BR = 30;
+/**
+ * An acoustic guitar drawn in dots: two-lobed body outline with a light fill,
+ * sound hole and rosette, bridge, neck with frets, headstock with pegs and six
+ * strings. Laid on a diagonal so it reads like a drawing.
+ */
+function guitar({ count, small }: Opts) {
+  const L = small ? 4.6 : 11; // overall length, nut end to tail
   const out = new Float32Array(count * 3);
-  // deterministic per-bristle gaps → dry-brush texture
-  const gap = (b: number, seg: number) => {
-    const s = Math.sin(b * 127.1 + seg * 311.7) * 43758.5453;
-    return s - Math.floor(s);
+  // body sits on the left half (x < 0); neck and head run to the right
+  const bodyLen = L * 0.42;
+  const bx0 = -L / 2; // tail of the body
+  const lower = { cx: bx0 + bodyLen * 0.3, r: bodyLen * 0.3 }; // big lobe
+  const upper = { cx: bx0 + bodyLen * 0.74, r: bodyLen * 0.22 }; // small lobe
+  const neckX0 = bx0 + bodyLen * 0.9;
+  const nutX = L / 2 - L * 0.11;
+  const headX1 = L / 2;
+  const neckW = L * 0.035;
+  const hole = { cx: bx0 + bodyLen * 0.6, r: bodyLen * 0.1 };
+  const bridgeX = bx0 + bodyLen * 0.27;
+
+  /** body outline: the two lobes' circles, merged (keep points outside the other lobe) */
+  const outline = (): [number, number] => {
+    for (;;) {
+      const lobe = Math.random() < 0.6 ? lower : upper;
+      const a = rand(0, Math.PI * 2);
+      const x = lobe.cx + Math.cos(a) * lobe.r;
+      const y = Math.sin(a) * lobe.r;
+      const other = lobe === lower ? upper : lower;
+      if (Math.hypot(x - other.cx, y) > other.r * 0.98) return [x, y];
+    }
   };
+  const inBody = (x: number, y: number) =>
+    Math.hypot(x - lower.cx, y) < lower.r || Math.hypot(x - upper.cx, y) < upper.r;
+
+  const strY = (k: number, x: number) => {
+    // strings fan slightly: wider at the bridge than at the nut
+    const t = (x - bridgeX) / (nutX - bridgeX);
+    const spread = neckW * (1.25 - 0.45 * t);
+    return ((k + 0.5) / 6 - 0.5) * 2 * spread * 0.8;
+  };
+
   for (let i = 0; i < count; i++) {
     const u = Math.random();
-    const cx = -len / 2 + len * u;
-    const cy = amp * Math.sin(u * 3.4 - 1.3) - 0.2;
-    const w = thick * Math.pow(Math.sin(Math.PI * Math.min(1, u * 1.08)), 0.55) * (1 - 0.35 * u) + 0.05;
-    let x = cx;
+    let x: number;
     let y: number;
-    const b = Math.floor(Math.random() * BR);
-    const splatter = Math.random() < 0.06 || gap(b, Math.floor(u * 26)) < 0.12;
-    if (splatter) {
-      x = cx + gauss() * 0.5;
-      y = cy + gauss() * (w + 0.4);
+    if (u < 0.3) {
+      [x, y] = outline();
+      x += gauss() * 0.012;
+      y += gauss() * 0.012;
+    } else if (u < 0.46) {
+      // sparse body fill, thinning toward the centre
+      do {
+        x = rand(bx0, neckX0);
+        y = rand(-lower.r, lower.r);
+      } while (!inBody(x, y) || Math.hypot(x - hole.cx, y) < hole.r * 1.6);
+      if (Math.random() < 0.5) {
+        x += gauss() * 0.03;
+      }
+    } else if (u < 0.56) {
+      // sound hole + rosette
+      const a = rand(0, Math.PI * 2);
+      const r = Math.random() < 0.6 ? hole.r : hole.r * 1.35;
+      x = hole.cx + Math.cos(a) * r;
+      y = Math.sin(a) * r;
+    } else if (u < 0.6) {
+      // bridge bar
+      x = bridgeX + gauss() * L * 0.006;
+      y = rand(-neckW * 1.6, neckW * 1.6);
+    } else if (u < 0.72) {
+      // neck edges
+      x = rand(neckX0, nutX);
+      y = (Math.random() < 0.5 ? -1 : 1) * neckW + gauss() * 0.01;
+    } else if (u < 0.78) {
+      // frets: spacing shrinks toward the body, like a real fretboard
+      const f = Math.floor(Math.random() * 14);
+      const t = 1 - 2 ** (-(f + 1) / 6);
+      x = nutX - (nutX - neckX0) * t * 1.35;
+      if (x < neckX0) x = neckX0 + rand(0, 0.05);
+      y = rand(-neckW, neckW);
+    } else if (u < 0.86) {
+      // headstock: a slightly flared block with pegs on both sides
+      x = rand(nutX, headX1);
+      const t = (x - nutX) / (headX1 - nutX);
+      const w = neckW * (1.2 + 0.5 * t);
+      if (Math.random() < 0.35) {
+        const peg = Math.floor(Math.random() * 3);
+        x = nutX + (headX1 - nutX) * (0.25 + peg * 0.27);
+        const side = Math.random() < 0.5 ? -1 : 1;
+        y = side * (w + 0.12 * (small ? 0.5 : 1)) + gauss() * 0.02;
+        x += gauss() * 0.02;
+      } else {
+        y = (Math.random() < 0.5 ? -1 : 1) * w + gauss() * 0.01;
+        if (Math.random() < 0.25) {
+          x = headX1;
+          y = rand(-w, w);
+        }
+      }
     } else {
-      y = cy + ((b + 0.5) / BR - 0.5) * 2 * w + gauss() * 0.012;
+      // six strings from bridge to nut
+      const k = Math.floor(Math.random() * 6);
+      x = rand(bridgeX, nutX);
+      y = strY(k, x);
     }
-    out[i * 3] = x;
-    out[i * 3 + 1] = y;
-    out[i * 3 + 2] = gauss() * 0.08;
+    // lay the guitar on a diagonal (about -22°), body lower-left
+    const ang = 0.38;
+    const c = Math.cos(ang);
+    const s = Math.sin(ang);
+    out[i * 3] = x * c - y * s;
+    out[i * 3 + 1] = x * s + y * c - (small ? 0.9 : 0.75); // sit a little low, under the caption
+    out[i * 3 + 2] = gauss() * 0.06;
   }
   return out;
 }
@@ -223,7 +303,7 @@ const generators: Record<StoryShape, (o: Opts) => Built> = {
   stars: wrap(stars),
   network: wrap(network),
   globe: wrap(globe),
-  brush: wrap(brush),
+  guitar: wrap(guitar),
 };
 
 export function buildShape(shape: StoryShape, opts: Opts): Built {

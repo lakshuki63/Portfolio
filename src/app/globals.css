@@ -69,18 +69,17 @@ body {
   border-radius: 4px;
 }
 
-/* Page gutter: leaves room for the fixed left nav on ≥720px. */
+/* Page gutter (the menu is a slim top bar, so the gutter is even on both sides). */
 @layer components {
   .page-x {
     margin-inline: auto;
     width: 100%;
-    max-width: 82rem;
+    max-width: 76rem;
     padding-inline: 1.25rem;
   }
   @media (min-width: 720px) {
     .page-x {
-      padding-left: 11rem;
-      padding-right: 3rem;
+      padding-inline: 3rem;
     }
   }
 

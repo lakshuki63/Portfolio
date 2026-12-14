@@ -15,7 +15,7 @@ export default function Skills() {
         <SectionHeading index="03" label="Toolkit" title="What I work with." />
       </div>
 
-      <div className="space-y-3 min-[720px]:pl-40">
+      <div className="space-y-3">
         <Marquee items={rowA} speed={55} />
         <Marquee items={rowB} speed={60} reverse />
       </div>
