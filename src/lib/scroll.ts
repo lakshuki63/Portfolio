@@ -17,3 +17,8 @@ export function scrollToId(id: string) {
     else el.scrollIntoView({ behavior: "smooth" });
   }
 }
+
+/** The live Lenis instance, e.g. to pause smooth scroll under a modal. */
+export function getLenis() {
+  return lenis;
+}

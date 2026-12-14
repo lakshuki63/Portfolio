@@ -45,3 +45,9 @@ desktop.ini
 # --- Next.js / TypeScript ---
 next-env.d.ts
 *.tsbuildinfo
+
+# --- Artwork (private: never pushed) ---
+# original photos of the drawings
+art-src/
+# processed images used by the site
+public/art/

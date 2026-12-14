@@ -2,18 +2,32 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
+import { useRef, useState } from "react";
 import { artStatement, artworks } from "@/data/art";
 import { profile } from "@/data/profile";
 import { useCalmMode } from "@/lib/recruiter";
+import ArtDeck from "../ui/ArtDeck";
 import Reveal from "../ui/Reveal";
 
+// The viewer's code loads only when a painting is first opened.
+const ArtLightbox = dynamic(() => import("../ui/ArtLightbox"), { ssr: false });
+
 /**
- * Act two. Masonry via CSS columns. Phase 5 adds the real images,
- * hover tilt and the lightbox; until then tiles are tinted placeholders.
+ * Act two: the paintings as a fanning card deck (see ArtDeck);
+ * clicking a card opens the full-screen viewer.
  */
 export default function ArtGallery() {
   const calm = useCalmMode();
+  const [open, setOpen] = useState(-1);
+  const [viewerReady, setViewerReady] = useState(false);
+  // the viewer focuses itself on open, which makes the browser jump the page; remember where we were
+  const returnTo = useRef(0);
+  const openArt = (i: number) => {
+    returnTo.current = window.scrollY;
+    setViewerReady(true);
+    setOpen(i);
+  };
 
   return (
     <section
@@ -53,50 +67,10 @@ export default function ArtGallery() {
         </div>
       </div>
 
-      <div className="page-x mt-16">
-        <ul className="columns-2 gap-3 md:columns-3 [&>li]:mb-3">
-          {artworks.map((a, i) => (
-            <Reveal
-              as="li"
-              key={a.title + i}
-              delay={(i % 3) * 0.08}
-              className="break-inside-avoid"
-            >
-              <figure className="group relative overflow-hidden rounded-xl border border-border bg-surface">
-                {a.src ? (
-                  <Image
-                    src={a.src}
-                    alt={`${a.title}, ${a.medium}`}
-                    width={a.width}
-                    height={a.height}
-                    sizes="(min-width: 768px) 30vw, 50vw"
-                    className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                ) : (
-                  <div
-                    role="img"
-                    aria-label={`${a.title} (artwork coming soon)`}
-                    style={{
-                      aspectRatio: `${a.width} / ${a.height}`,
-                      background: `radial-gradient(circle at 30% 30%, ${a.tint}33, transparent 60%), radial-gradient(circle at 80% 90%, ${a.tint}22, transparent 50%)`,
-                    }}
-                    className="flex w-full items-end p-4 transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  >
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-faint">
-                      artwork soon
-                    </span>
-                  </div>
-                )}
-                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-bg/90 to-transparent p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                  <p className="font-display text-sm font-medium">{a.title}</p>
-                  <p className="font-mono text-[10px] text-faint">{a.medium}</p>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </ul>
+      <div className="page-x mt-10 md:mt-12">
+        <ArtDeck artworks={artworks} onOpen={openArt} />
 
-        <Reveal className="mt-12 flex justify-center">
+        <Reveal className="mt-10 flex justify-center">
           <a
             href={profile.socials.instagram.href}
             target="_blank"
@@ -114,6 +88,11 @@ export default function ArtGallery() {
           </a>
         </Reveal>
       </div>
+
+      {/* mounted on first open, then kept so its close animation can finish */}
+      {viewerReady && (
+        <ArtLightbox artworks={artworks} index={open} onClose={() => setOpen(-1)} calm={calm} returnTo={returnTo} />
+      )}
     </section>
   );
 }

@@ -85,21 +85,66 @@ body {
   }
 
   /* Frosted-glass panel: every text block sits on one of these so it reads
-     cleanly over the universe background. */
+     cleanly over the universe background. Mostly see-through: the blur also
+     dims what's behind (brightness), which keeps text readable with little tint.
+     A soft sheen runs across the top-left; a hairline gradient border catches
+     light at the top-left and fades to a faint red glow at the bottom-right. */
   .glass {
     position: relative;
+    isolation: isolate;
     border-radius: 1.25rem;
-    background: color-mix(in srgb, var(--surface) 58%, transparent);
-    border: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text) 5%, transparent);
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--text) 6%, transparent) 0%,
+        color-mix(in srgb, var(--text) 1.5%, transparent) 38%,
+        transparent 60%,
+        color-mix(in srgb, var(--accent) 4%, transparent) 100%
+      ),
+      color-mix(in srgb, var(--surface) 12%, transparent);
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--text) 7%, transparent),
-      0 24px 60px -32px rgba(0, 0, 0, 0.7);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
+      inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--text) 3%, transparent),
+      0 30px 80px -40px rgba(0, 0, 0, 0.75);
+    -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(0.7);
+    backdrop-filter: blur(22px) saturate(170%) brightness(0.7);
   }
-  /* denser variant for long paragraphs */
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--text) 32%, transparent),
+      color-mix(in srgb, var(--text) 6%, transparent) 30%,
+      transparent 55%,
+      color-mix(in srgb, var(--accent) 30%, transparent) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  /* a touch more body for long paragraphs */
   .glass-strong {
-    background: color-mix(in srgb, var(--surface) 74%, transparent);
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--text) 6%, transparent) 0%,
+        color-mix(in srgb, var(--text) 1.5%, transparent) 38%,
+        transparent 60%,
+        color-mix(in srgb, var(--accent) 4%, transparent) 100%
+      ),
+      color-mix(in srgb, var(--surface) 22%, transparent);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .glass {
@@ -147,4 +192,65 @@ html.has-custom-cursor button {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Art viewer: themed to the site (dark backdrop, glass captions, red accents). */
+.art-lightbox {
+  --yarl__color_backdrop: color-mix(in srgb, var(--bg) 94%, transparent);
+  --yarl__color_button: var(--muted);
+  --yarl__color_button_active: var(--text);
+  --yarl__slide_title_color: var(--text);
+  --yarl__slide_description_color: var(--faint);
+  --yarl__slide_captions_container_background: color-mix(in srgb, var(--surface) 55%, transparent);
+  --yarl__slide_title_font_size: 1.05rem;
+  --yarl__counter_color: var(--faint);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.art-lightbox .yarl__slide_image {
+  border-radius: 0.75rem;
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.9);
+}
+.art-lightbox .yarl__slide_title {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.art-lightbox .yarl__slide_description {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* captions float on the backdrop: title in the toolbar row, details below */
+.art-lightbox .yarl__slide_captions_container {
+  background: none;
+}
+.art-lightbox .yarl__slide_title_container {
+  top: 0;
+  padding: 18px 180px 0 24px;
+}
+.art-lightbox .yarl__slide_description_container {
+  top: 50px;
+  bottom: auto;
+  padding: 0 24px;
+}
+@media (max-width: 720px) {
+  /* phones: details go under the painting instead */
+  .art-lightbox .yarl__slide_description_container {
+    top: auto;
+    bottom: 0;
+    padding-bottom: 16px;
+  }
+}
+.art-lightbox .yarl__counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+.art-lightbox .yarl__button:hover {
+  color: var(--accent);
+}
+/* leave room for the title bar (top) and caption bar (bottom) */
+.art-lightbox .yarl__carousel {
+  padding-block: 40px 44px;
 }
