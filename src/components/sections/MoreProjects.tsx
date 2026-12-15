@@ -31,7 +31,7 @@ export default function MoreProjects() {
           </h3>
         </div>
         <LayoutGroup id="filters">
-          <div role="tablist" aria-label="Filter projects" className="flex gap-1 rounded-full border border-border bg-bg/50 p-1">
+          <div role="tablist" aria-label="Filter projects" className="flex flex-wrap gap-1 rounded-3xl border border-border bg-bg/50 p-1">
             {filters.map((f) => (
               <button
                 key={f}
@@ -78,15 +78,17 @@ export default function MoreProjects() {
                   </p>
                 </div>
                 <div className="flex shrink-0 gap-1">
-                  <a
-                    href={p.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${p.title} on GitHub`}
-                    className="rounded-md p-1.5 text-faint transition-colors hover:text-text"
-                  >
-                    <FaGithub size={15} />
-                  </a>
+                  {p.github && (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${p.title} on GitHub`}
+                      className="rounded-md p-1.5 text-faint transition-colors hover:text-text"
+                    >
+                      <FaGithub size={15} />
+                    </a>
+                  )}
                   {p.live && (
                     <a
                       href={p.live}

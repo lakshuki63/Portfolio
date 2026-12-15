@@ -20,7 +20,7 @@ export default function Work() {
   return (
     <section id="work" className="page-x scroll-mt-20 py-28 md:py-40">
       <SectionHeading index="02" label="Selected work" title="Things I've built.">
-        Six projects where AI meets real software. Open one to see how it works.
+        Seven projects where AI meets real software. Open one to see how it works.
       </SectionHeading>
 
       <ul className="glass glass-strong divide-y divide-border px-5 md:px-8">
@@ -60,11 +60,11 @@ function ProjectRow({
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={panelId}
-        className="group grid w-full grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-4 py-6 text-left md:grid-cols-[3rem_1fr_14rem_auto] md:py-8"
+        className="group grid w-full grid-cols-[1.75rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-6 text-left md:grid-cols-[3rem_minmax(0,1fr)_14rem_auto] md:gap-x-4 md:py-8"
       >
         <span className="font-mono text-xs text-faint">{String(index).padStart(2, "0")}</span>
         <span>
-          <span className="block font-display text-2xl font-semibold tracking-tight transition-colors duration-300 group-hover:text-accent md:text-4xl">
+          <span className="block font-display text-[min(1.5rem,6.4vw)] font-semibold [overflow-wrap:anywhere] tracking-tight transition-colors duration-300 group-hover:text-accent md:text-4xl">
             {p.title}
             {p.status === "in-progress" && (
               <span className="ml-3 align-middle font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-accent">
@@ -97,21 +97,23 @@ function ProjectRow({
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
-            <div className="grid gap-10 pb-10 md:ml-[4rem] md:grid-cols-[1.2fr_1fr] md:gap-14 md:pb-14">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-10 pb-10 md:ml-[4rem] md:grid-cols-[1.2fr_1fr] md:gap-14 md:pb-14">
               <div>
                 <p className="font-display text-xl leading-snug text-text md:text-2xl">{p.tagline}</p>
                 <p className="mt-4 leading-relaxed text-muted">{p.description}</p>
                 {p.how && <p className="mt-4 leading-relaxed text-muted">{p.how}</p>}
 
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href={p.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-text"
-                  >
-                    <FaGithub aria-hidden /> Code
-                  </a>
+                  {p.github && (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-text"
+                    >
+                      <FaGithub aria-hidden /> Code
+                    </a>
+                  )}
                   {p.live && (
                     <a
                       href={p.live}

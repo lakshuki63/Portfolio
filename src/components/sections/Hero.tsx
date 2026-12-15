@@ -31,7 +31,7 @@ function SplitName({ word, delay, calm }: { word: string; delay: number; calm: b
 export function HeroContent() {
   const calm = useCalmMode();
   return (
-    <div className="page-x relative z-10 pt-24 pb-28">
+    <div className="page-x relative z-10 pt-24 pb-28 [@media(max-height:760px)]:pt-16 [@media(max-height:760px)]:pb-8">
       <motion.p
         className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-faint"
         initial={calm ? false : { opacity: 0 }}
@@ -46,7 +46,7 @@ export function HeroContent() {
       </motion.p>
 
       <h1
-        className="mt-6 font-display text-[clamp(3.2rem,11vw,9.5rem)] font-semibold leading-[0.9] tracking-[-0.035em]"
+        className="mt-6 [@media(max-height:760px)]:mt-4 font-display text-[clamp(min(3.2rem,15vw),min(11vw,17svh),9.5rem)] font-semibold leading-[0.9] tracking-[-0.035em]"
         aria-label={profile.name}
       >
         <span aria-hidden className="block">
@@ -69,15 +69,15 @@ export function HeroContent() {
         initial={calm ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.9, ease }}
-        className="mt-8 max-w-xl"
+        className="mt-8 max-w-xl [@media(max-height:760px)]:mt-4"
       >
         <p className="min-h-[1.6em] font-mono text-sm text-muted md:text-base">
           <span className="text-accent">$ </span>
           <TypingText lines={profile.rotatingLines} />
         </p>
-        <p className="mt-6 text-[15px] leading-relaxed text-muted">{profile.shortBio}</p>
+        <p className="mt-6 [@media(max-height:760px)]:mt-4 text-[15px] leading-relaxed text-muted">{profile.shortBio}</p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
+        <div className="mt-10 [@media(max-height:760px)]:mt-6 flex flex-wrap items-center gap-3">
           <a
             href="#work"
             onClick={(e) => {

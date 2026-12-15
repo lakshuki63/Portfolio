@@ -12,7 +12,8 @@ export type Project = {
   tech: string[];
   category: ProjectCategory[];
   label: string;
-  github: string;
+  /** Leave out while the repo is private, otherwise visitors get a 404. */
+  github?: string;
   extraLinks?: { label: string; href: string }[];
   live?: string;
   image?: string;
@@ -49,7 +50,6 @@ export const projects: Project[] = [
     label: "AI/ML · Research",
     github: "https://github.com/lakshuki63/Icarus-X",
     extraLinks: [{ label: "Front end repo", href: "https://github.com/lakshuki63/vercel_icarus" }],
-    live: "https://vercelicarus.vercel.app",
     featured: true,
   },
   {
@@ -85,8 +85,9 @@ export const projects: Project[] = [
     category: ["ai-ml", "web"],
     label: "AI/ML · Web",
     github: "https://github.com/lakshuki63/Pravah",
-    extraLinks: [{ label: "Pravah 2.0", href: "https://github.com/lakshuki63/Pravah-2.0" }],
+    // private repo, add back once public: "Pravah 2.0" https://github.com/lakshuki63/Pravah-2.0
     featured: true,
+    status: "in-progress",
   },
   {
     slug: "ra-woa",
@@ -135,6 +136,28 @@ export const projects: Project[] = [
     github: "https://github.com/lakshuki63/TarTal",
     featured: true,
     status: "in-progress",
+  },
+  {
+    slug: "ertmac-nwis",
+    title: "eRTMAC-NWIS",
+    subtitle: "Nearby Wells Intelligence System",
+    tagline: "What past wells can tell the one being drilled now.",
+    description:
+      "A Smart India Hackathon 2026 team project for an Oil India Limited problem statement. It connects old drilling reports, similar nearby wells and live sensor data, so engineers can spot trouble such as a stuck pipe earlier.",
+    how: "In a replay of one real well from the public Volve dataset, it raised a warning about 106 m (roughly 44 minutes) before the recorded stuck-pipe incident. It's a prototype, tested on a mix of public and synthetic well data.",
+    pipeline: [
+      { name: "M1 Data & NLP", detail: "OCR + NLP turn daily drilling reports into structured events" },
+      { name: "M2 Similar wells", detail: "AHP ranks nearby wells by engineering similarity, not just distance" },
+      { name: "M3 Live monitor", detail: "CUSUM drift detection + Smith-Waterman matching on streamed telemetry" },
+      { name: "M4 Knowledge graph", detail: "GraphRAG briefings linked back to source reports" },
+      { name: "M5 Decision agent", detail: "Answers engineering questions with citations" },
+    ],
+    tech: ["Python", "FastAPI", "Flask", "WebSockets", "ChromaDB", "NetworkX", "Qwen 2.5", "Gemini", "Leaflet"],
+    category: ["ai-ml", "research"],
+    label: "AI/ML · Team",
+    github: "https://github.com/lakshuki63/SIH_2026_PLANNS_02",
+    featured: true,
+    status: "team",
   },
 
   // ---------------- More ----------------
@@ -202,7 +225,7 @@ export const projects: Project[] = [
     tech: ["Python", "MARL"],
     category: ["ai-ml", "research"],
     label: "AI/ML · Research",
-    github: "https://github.com/lakshuki63/EODC_MARL",
+    // private repo, add back once public: https://github.com/lakshuki63/EODC_MARL
     featured: false,
   },
   {
@@ -227,7 +250,7 @@ export const projects: Project[] = [
     tech: ["Python", "MCP"],
     category: ["ai-ml"],
     label: "AI/ML",
-    github: "https://github.com/lakshuki63/YT_mcp_client",
+    // private repo, add back once public: https://github.com/lakshuki63/YT_mcp_client
     featured: false,
   },
   {
@@ -240,7 +263,7 @@ export const projects: Project[] = [
     tech: [],
     category: ["ai-ml", "research"],
     label: "AI/ML · Research",
-    github: "https://github.com/lakshuki63/Jigyasa",
+    // private repo, add back once public: https://github.com/lakshuki63/Jigyasa
     featured: false,
   },
   {
@@ -279,7 +302,7 @@ export const projects: Project[] = [
     tech: ["TypeScript"],
     category: ["web"],
     label: "Web",
-    github: "https://github.com/lakshuki63/anamika_art",
+    // private repo, add back once public: https://github.com/lakshuki63/anamika_art
     featured: false,
   },
 ];

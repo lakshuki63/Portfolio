@@ -55,7 +55,7 @@ export default function SideNav() {
       {/* Desktop: slim top bar */}
       <header
         inert={!shown}
-        className={`fixed inset-x-0 top-0 z-50 hidden transition-[opacity,transform] duration-500 ease-out min-[720px]:block ${
+        className={`fixed inset-x-0 top-0 z-50 hidden transition-[opacity,transform] duration-500 ease-out min-[1000px]:block ${
           shown ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
         }`}
       >
@@ -116,7 +116,7 @@ export default function SideNav() {
       </header>
 
       {/* Mobile: compact top bar */}
-      <header className="fixed inset-x-0 top-0 z-50 min-[720px]:hidden">
+      <header className="fixed inset-x-0 top-0 z-50 min-[1000px]:hidden">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-bg/90 via-bg/55 to-transparent"

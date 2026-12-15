@@ -42,7 +42,9 @@ export default function RecruiterView() {
                     {p.title} <span className="text-sm font-normal text-muted">· {p.subtitle}</span>
                   </p>
                   <span className="flex gap-3 font-mono text-[11px]">
-                    <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-faint hover:text-text">code</a>
+                    {p.github && (
+                      <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-faint hover:text-text">code</a>
+                    )}
                     {p.live && (
                       <a href={p.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-accent">
                         live <ArrowUpRight size={12} />

@@ -46,8 +46,7 @@ desktop.ini
 next-env.d.ts
 *.tsbuildinfo
 
-# --- Artwork (private: never pushed) ---
-# original photos of the drawings
+# --- Artwork ---
+# original photos of the drawings stay private; the web-size copies in
+# public/art/ are committed because the deployed site needs them
 art-src/
-# processed images used by the site
-public/art/

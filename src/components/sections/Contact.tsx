@@ -30,7 +30,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="page-x scroll-mt-20 py-28 md:py-40">
-      <div className="glass grid gap-10 overflow-hidden px-6 py-8 md:px-12 md:py-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-6">
+      <div className="glass grid grid-cols-[minmax(0,1fr)] gap-10 overflow-hidden px-6 py-8 md:px-12 md:py-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:gap-6">
         <div>
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">
@@ -38,7 +38,7 @@ export default function Contact() {
             </p>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mt-6 font-display text-[clamp(2.8rem,9vw,7.5rem)] lg:text-[clamp(4rem,6.4vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.035em]">
+            <h2 className="mt-6 font-display text-[clamp(min(2.8rem,11vw),9vw,7.5rem)] lg:text-[clamp(4rem,6.4vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.035em]">
               Let&apos;s build
               <br />
               something <span className="text-accent">together.</span>
@@ -52,7 +52,7 @@ export default function Contact() {
             <div className="flex flex-wrap items-center gap-3">
               <MagneticButton
                 href={`mailto:${profile.email}`}
-                className="inline-flex rounded-full bg-text px-6 py-3 text-[15px] font-medium text-bg"
+                className="inline-flex max-w-full break-all rounded-full bg-text px-4 py-3 text-[13px] font-medium text-bg sm:px-6 sm:text-[15px]"
               >
                 {profile.email}
               </MagneticButton>
