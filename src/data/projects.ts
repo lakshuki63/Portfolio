@@ -31,6 +31,29 @@ export const categoryLabels: Record<ProjectCategory, string> = {
 export const projects: Project[] = [
   // ---------------- Featured ----------------
   {
+    slug: "kohra-alert",
+    title: "Kohra Alert",
+    subtitle: "Fog Alerts for North Indian Highways",
+    tagline: "Know when to leave. Know how fast to go.",
+    description:
+      "Every winter, dense fog (kohra) covers North India's highways and visibility drops below 50 m in minutes. Kohra Alert forecasts the fog risk on your real road for every departure hour, stars the safest time to leave, and warns you by voice before you drive into fog.",
+    highlights: [
+      "Fog forecast per departure hour on your route, with a safe speed per stretch",
+      "Ride Mode: spoken Hindi or English warnings 10, 5 and 2 km before fog",
+      "Kohra Co-pilot on Amazon Bedrock: \"Till where is the fog?\"",
+      "Safest-road comparison, Safe Arrival trip link, hourly email alerts",
+      "93% of dense-fog hours warned on an unseen winter, 8.6× better than chance",
+    ],
+    how: "Airports report visibility every 30 minutes; highways don't. Four XGBoost models (one per IMD fog level) trained on 16 winters at 19 North Indian airports, using weather-only inputs, so they can score any point on a highway. Every forecast is checked against airport reports and published as a public track record.",
+    tech: ["Python", "XGBoost", "AWS Lambda", "Amazon Bedrock", "Amazon Polly", "Amazon Location", "DynamoDB", "AWS Amplify", "Leaflet"],
+    category: ["ai-ml", "web"],
+    label: "AI/ML · Web",
+    github: "https://github.com/lakshuki63/kohra-alert",
+    live: "https://kohra-alert.amplify.app/",
+    featured: true,
+    year: "2026",
+  },
+  {
     slug: "icarus-x",
     title: "ICARUS-X",
     subtitle: "Space Weather Forecasting & GIC Risk Assessment",

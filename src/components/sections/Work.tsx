@@ -20,7 +20,7 @@ export default function Work() {
   return (
     <section id="work" className="page-x scroll-mt-20 py-28 md:py-40">
       <SectionHeading index="02" label="Selected work" title="Things I've built.">
-        Seven projects where AI meets real software. Open one to see how it works.
+        Eight projects where AI meets real software. Open one to see how it works.
       </SectionHeading>
 
       <ul className="glass glass-strong divide-y divide-border px-5 md:px-8">
