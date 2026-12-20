@@ -65,4 +65,5 @@ export const currentlyLearning = [
 export const achievements = [
   // TODO(PROFILE §7): round reached / result, internships, certifications
   "Smart India Hackathon (SIH): AI-Driven LCA tool for metallurgy and mining",
+  "WeMakeDevs Winter Hacks 2026: Kohra Alert, fog alerts for North Indian highways",
 ];
